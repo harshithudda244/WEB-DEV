@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Academic Portal (Class 5th - 12th)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #004080;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .media-path-note {
+            margin-top: 8px;
+            font-size: 12px;
+            opacity: 0.92;
+            word-break: break-all;
+        }
+
+        nav {
+            background-color: #002b5c;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #0059b3;
+        }
+
+        .hero {
+            width: 100%;
+            max-height: 460px;
+            background-color: #16222d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            max-height: 460px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #004080;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .class-buttons {
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .class-btn {
+            padding: 8px 16px;
+            background-color: #e0e7ff;
+            border: 1px solid #004080;
+            color: #004080;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .class-btn:hover,
+        .class-btn.active {
+            background-color: #004080;
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #f9fbff;
+            border: 1px solid #d0d7de;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            color: #002b5c;
+            margin-bottom: 8px;
+        }
+
+        .file-path {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #444;
+            background: #eef3f8;
+            padding: 6px 8px;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-preview {
+            padding: 8px 12px;
+            background-color: #004080;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-preview:hover {
+            background-color: #002b5c;
+        }
+
+        .btn-open {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .btn-open:hover {
+            background-color: #218838;
+        }
+
+        .btn-disabled {
+            background-color: #9aa5b1;
+            pointer-events: none;
+        }
+
+        .updates-list {
+            list-style: none;
+        }
+
+        .updates-list li {
+            padding: 10px;
+            border-left: 4px solid #ff9800;
+            background: #fff8e1;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .chat-room-bar {
+            margin: 15px 0;
+        }
+
+        .chat-box {
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9fbff;
+        }
+
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .chat-msg {
+            background: #e9f2ff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #004080;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .chat-msg-content {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .chat-msg .meta {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .chat-msg .meta strong {
+            color: #002b5c;
+            font-size: 13px;
+        }
+
+        .btn-delete-msg {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-delete-msg:hover {
+            background: #b02a37;
+        }
+
+        .chat-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chat-form input,
+        .chat-form select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .chat-form #chat-name {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .chat-form #chat-input {
+            flex: 3;
+            min-width: 220px;
+        }
+
+        .btn-send {
+            padding: 10px 20px;
+            background-color: #004080;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-send:hover {
+            background-color: #002b5c;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 960px;
+            height: 85vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-header {
+            background: #004080;
+            color: white;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 17px;
+        }
+
+        .modal-path {
+            font-size: 12px;
+            opacity: 0.92;
+            word-break: break-all;
+        }
+
+        .modal-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .modal-tab-link {
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            flex: 1;
+            position: relative;
+            background: #525659;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-frame {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #525659;
+        }
+
+        .modal-notice {
+            background: #fff3cd;
+            color: #664d03;
+            padding: 10px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #ffecb5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #002b5c;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img id="school-logo" src="file:///C:/Users/harsh/Downloads/Modern%20School%20Entrance%20Facade.png" alt="School Logo">
+        <h1>My School Academic Portal</h1>
+        <p>Classes 5th to 12th | Syllabus, Assessments, Updates & Doubt Chat</p>
+        <p class="media-path-note">Image Path: C:\Users\harsh\Downloads\Modern School Entrance Facade.png</p>
+    </header>
+
+    <nav>
+        <a href="#updates">Latest Updates</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#assessments">Assessments</a>
+        <a href="#chat">Public Doubt Chat</a>
+    </nav>
+
+    <div class="hero">
+        <img id="school-banner" src="file:///C:/Users/harsh/Downloads/Modern%20School%20Entrance%20Facade.png" alt="School Campus">
+    </div>
+
+    <div class="container">
+        <section id="updates">
+            <h2>Latest School Updates</h2>
+            <ul class="updates-list">
+                <li><strong>Term-2 Exam Datesheet:</strong> Class 5th to 12th exams will start from March 2027.</li>
+                <li><strong>Winter Vacation:</strong> School will remain closed from 1st Jan to 10th Jan.</li>
+                <li><strong>Science Exhibition:</strong> Register with your class teacher before Friday.</li>
+            </ul>
+        </section>
+
+        <section id="syllabus">
+            <h2>Class-wise Syllabus (5th to 12th)</h2>
+            <p>Select your class to view/open:</p>
+            <div class="class-buttons" id="syllabus-buttons">
+                <button type="button" class="class-btn active" data-class="all">All</button>
+                <button type="button" class="class-btn" data-class="5">Class 5th</button>
+                <button type="button" class="class-btn" data-class="6">Class 6th</button>
+                <button type="button" class="class-btn" data-class="7">Class 7th</button>
+                <button type="button" class="class-btn" data-class="8">Class 8th</button>
+                <button type="button" class="class-btn" data-class="9">Class 9th</button>
+                <button type="button" class="class-btn" data-class="10">Class 10th</button>
+                <button type="button" class="class-btn" data-class="11">Class 11th</button>
+                <button type="button" class="class-btn" data-class="12">Class 12th</button>
+            </div>
+            <div class="grid" id="syllabus-grid"></div>
+        </section>
+
+        <section id="assessments">
+            <h2>Assessments & Assignments</h2>
+            <div class="grid" id="assessment-grid"></div>
+        </section>
+
+        <section id="chat">
+            <h2>Class-wise Public Chat (Queries & Doubts)</h2>
+            <p>Select your class room to ask doubts or help classmates:</p>
+            <div class="chat-room-bar">
+                <label for="chat-class-select"><strong>Select Class Room: </strong></label>
+                <select id="chat-class-select" onchange="loadChatMessages()">
+                    <option value="5">Class 5th</option>
+                    <option value="6">Class 6th</option>
+                    <option value="7">Class 7th</option>
+                    <option value="8">Class 8th</option>
+                    <option value="9">Class 9th</option>
+                    <option value="10" selected>Class 10th</option>
+                    <option value="11">Class 11th</option>
+                    <option value="12">Class 12th</option>
+                </select>
+            </div>
+
+            <div class="chat-box">
+                <div class="chat-messages" id="chat-messages"></div>
+                <form class="chat-form" onsubmit="sendMessage(event)">
+                    <input type="text" id="chat-name" placeholder="Your Name" required>
+                    <input type="text" id="chat-input" placeholder="Type your query or doubt here..." required>
+                    <button type="submit" class="btn-send">Post</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="pdf-modal" onclick="closePdfModalOnBackdrop(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3 id="pdf-modal-title">PDF Preview</h3>
+                    <div id="pdf-modal-path" class="modal-path"></div>
+                </div>
+                <div class="modal-controls">
+                    <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="modal-tab-link">Open in New Tab</a>
+                    <button type="button" class="modal-close" onclick="closePdfModal()">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-notice">
+                    Agar preview blank dikhe toh upar <strong>Open in New Tab</strong> click karo (local <code>file:///</code> PDFs kabhi-kabhi iframe mein block hote hain).
+                </div>
+                <iframe id="pdf-modal-frame" class="modal-frame" title="PDF Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 My School. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const syllabusData = [
+            { class: "5", title: "Class 5th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS-5.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-5.pdf" },
+            { class: "6", title: "Class 6th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 6.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%206.pdf" },
+            { class: "7", title: "Class 7th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 7.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%207.pdf" },
+            { class: "8", title: "Class 8th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 8.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%208.pdf" },
+            { class: "9", title: "Class 9th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 9.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%209.pdf" },
+            { class: "10", title: "Class 10th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 10.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%2010.pdf" },
+            { class: "11", title: "Class 11th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 11.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%2011.pdf" },
+            { class: "12", title: "Class 12th Syllabus", rawPath: "C:\\Users\\harsh\\Downloads\\SYLLABUS CLASS- 12.pdf", pdf: "file:///C:/Users/harsh/Downloads/SYLLABUS%20CLASS-%2012.pdf" }
+        ];
+
+        const assessmentData = [
+            { class: "5", title: "Class 5th Unit Test Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "6", title: "Class 6th Unit Test Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "7", title: "Class 7th Unit Test Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "8", title: "Class 8th Unit Test Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "9", title: "Class 9th Unit Test Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "10", title: "Class 10th Pre-Board Paper", rawPath: "Not added yet", pdf: "" },
+            { class: "11", title: "Class 11th Practical Schedule", rawPath: "Not added yet", pdf: "" },
+            { class: "12", title: "Class 12th Pre-Board Paper", rawPath: "Not added yet", pdf: "" }
+        ];
+
+        let currentSelectedClass = 'all';
+
+        function isValidFileUrl(url) {
+            return typeof url === 'string' && /^(file:\/\/\/|https?:\/\/|\.{0,2}\/|[a-zA-Z0-9_-]+\.pdf)/i.test(url.trim());
+        }
+
+        function createCardHTML(item, description, type, index) {
+            const safeTitle = escapeHTML(item.title);
+            const safeRawPath = escapeHTML(item.rawPath);
+            const hasPdf = isValidFileUrl(item.pdf);
+
+            return `
+                <div class="card">
+                    <h3>${safeTitle}</h3>
+                    <p>${description}</p>
+                    <div class="file-path"><strong>Path:</strong> ${safeRawPath}</div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-preview ${hasPdf ? '' : 'btn-disabled'}" data-type="${type}" data-index="${index}" ${hasPdf ? '' : 'disabled'}>Preview PDF</button>
+                        ${hasPdf
+                            ? `<a href="${escapeHTML(item.pdf)}" target="_blank" rel="noopener noreferrer" class="btn-open">Open PDF</a>`
+                            : `<span class="btn-open btn-disabled">PDF Pending</span>`
+                        }
+                    </div>
+                </div>`;
+        }
+
+        function renderContent(selectedClass = 'all') {
+            currentSelectedClass = selectedClass;
+            const syllabusGrid = document.getElementById('syllabus-grid');
+            const assessmentGrid = document.getElementById('assessment-grid');
+            syllabusGrid.innerHTML = '';
+            assessmentGrid.innerHTML = '';
+
+            syllabusData.forEach((item, index) => {
+                if (selectedClass === 'all' || item.class === selectedClass) {
+                    syllabusGrid.innerHTML += createCardHTML(item, "Complete subject-wise syllabus for the current session.", 'syllabus', index);
+                }
+            });
+
+            assessmentData.forEach((item, index) => {
+                if (selectedClass === 'all' || item.class === selectedClass) {
+                    assessmentGrid.innerHTML += createCardHTML(item, "Latest assessment schedule and practice sheets.", 'assessment', index);
+                }
+            });
+
+            bindPreviewButtons();
+        }
+
+        function bindPreviewButtons() {
+            document.querySelectorAll('.btn-preview:not([disabled])').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const type = btn.dataset.type;
+                    const index = Number(btn.dataset.index);
+                    const item = type === 'syllabus' ? syllabusData[index] : assessmentData[index];
+                    if (!item || !isValidFileUrl(item.pdf)) return;
+                    openPdfModal(item.title, item.rawPath, item.pdf);
+                });
+            });
+        }
+
+        function openPdfModal(title, rawPath, pdfUrl) {
+            document.getElementById('pdf-modal-title').textContent = title;
+            document.getElementById('pdf-modal-path').textContent = `Path: ${rawPath}`;
+            document.getElementById('pdf-modal-newtab').href = pdfUrl;
+            document.getElementById('pdf-modal-frame').src = pdfUrl;
+            document.getElementById('pdf-modal').classList.add('active');
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdf-modal').classList.remove('active');
+            document.getElementById('pdf-modal-frame').src = '';
+        }
+
+        function closePdfModalOnBackdrop(event) {
+            if (event.target.id === 'pdf-modal') {
+                closePdfModal();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closePdfModal();
+            }
+        });
+
+        document.querySelectorAll('.class-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderContent(btn.dataset.class);
+            });
+        });
+
+        function getChatKey() {
+            const selectedClass = document.getElementById('chat-class-select').value;
+            return `school_chat_class_${selectedClass}`;
+        }
+
+        function loadChatMessages() {
+            const chatBox = document.getElementById('chat-messages');
+            const messages = JSON.parse(localStorage.getItem(getChatKey())) || [];
+
+            if (messages.length === 0) {
+                chatBox.innerHTML = '<p style="color: #777; text-align: center; margin-top: 20px;">No doubts posted yet for this class. Be the first to ask!</p>';
+                return;
+            }
+
+            chatBox.innerHTML = messages.map((msg, index) => `
+                <div class="chat-msg">
+                    <div class="chat-msg-content">
+                        <div class="meta"><strong>${escapeHTML(msg.name)}</strong> • ${escapeHTML(msg.time)}</div>
+                        <div>${escapeHTML(msg.text)}</div>
+                    </div>
+                    <button type="button" class="btn-delete-msg" data-index="${index}" onclick="deleteMessage(${index})">Delete</button>
+                </div>
+            `).join('');
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function deleteMessage(index) {
+            const key = getChatKey();
+            const messages = JSON.parse(localStorage.getItem(key)) || [];
+            if (index < 0 || index >= messages.length) return;
+            messages.splice(index, 1);
+            localStorage.setItem(key, JSON.stringify(messages));
+            loadChatMessages();
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('chat-name');
+            const msgInput = document.getElementById('chat-input');
+            const name = nameInput.value.trim();
+            const text = msgInput.value.trim();
+            if (!name || !text) return;
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const key = getChatKey();
+            const messages = JSON.parse(localStorage.getItem(key)) || [];
+            messages.push({ name, text, time });
+            localStorage.setItem(key, JSON.stringify(messages));
+            msgInput.value = '';
+            loadChatMessages();
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag] || tag));
+        }
+
+        renderContent(currentSelectedClass);
+        loadChatMessages();
+    </script>
+</body>
+</html>
